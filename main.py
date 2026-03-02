@@ -5,7 +5,14 @@ from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI()
 
 # Allow CORS for frontend
-origins = ["http://localhost:5173"]  # Vue dev server
+origins = [
+    "http://localhost",
+    "http://localhost:8080",
+    "http://localhost:5173",  # Vite default
+    "http://46.225.118.152",
+    "http://46.225.118.152:80",
+]
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
